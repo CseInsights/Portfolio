@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Doe - Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        html {
+            background-color: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+        }
+
+        /* Add padding to the top of the body to offset the fixed banner */
+        body {
+            padding-top: 50px;
+        }
+
+        /* Wrapper for main content with a narrower max-width */
+        .main-content-wrapper {
+            max-width: 1280px;
+            /* Tailwind's xl breakpoint */
+            margin: 0 auto;
+            position: relative;
+            border-left: 1px solid rgba(51, 65, 85, 0.5);
+            border-right: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        /* Decorative borders for very wide screens */
+        @media (min-width: 1536px) {
+
+            /* Activates on screens wider than the new content area */
+            .main-content-wrapper::before,
+            .main-content-wrapper::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 1px;
+                background-image: radial-gradient(circle, rgba(56, 189, 248, 0.15) 1px, transparent 1px);
+                background-size: 1px 10px;
+                /* Creates the dotted line effect */
+            }
+
+            .main-content-wrapper::before {
+                left: -96px;
+                /* Positioned in the left margin */
+            }
+
+            .main-content-wrapper::after {
+                right: -96px;
+                /* Positioned in the right margin */
+            }
+        }
+
+        .section-bg {
+            background-image: radial-gradient(circle at top, rgba(56, 189, 248, 0.05), transparent 40%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+
+        .section-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .section-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .typed-cursor {
+            color: #38bdf8;
+            animation: typedjsBlink 0.7s infinite;
+        }
+
+        @keyframes typedjsBlink {
+            50% {
+                opacity: 0.0;
+            }
+        }
+
+        /* Styles for the new education cards */
+        .education-card {
+            background-color: rgba(15, 23, 42, 0.5);
+            /* bg-slate-900/50 */
+            border: 1px solid #334155;
+            /* border-slate-700 */
+            border-radius: 1.5rem;
+            /* rounded-2xl */
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .education-card:hover {
+            border-color: #38bdf8;
+            /* hover:border-sky-500 */
+            transform: translateY(-8px);
+        }
+        
+        /* Tooltip styles */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 220px;
+            background-color: #0ea5e9;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -110px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.875rem;
+        }
+
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #0ea5e9 transparent transparent transparent;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 text-slate-300">
+
+    <!-- Demo Mode Banner -->
+    <div class="bg-sky-500 text-white text-center p-3 fixed top-0 w-full z-50 shadow-lg">
+        <div class="flex items-center justify-center gap-3">
+            <i data-feather="info" class="w-5 h-5"></i>
+            <p><span class="font-bold">DEMO MODE:</span> This is a portfolio template. Your links and forms will be fully functional when you add your own details!</p>
+        </div>
+    </div>
+
+    <div class="main-content-wrapper">
+        <!-- Header & Navigation -->
+        <header class="bg-slate-900/80 backdrop-blur-lg sticky top-0 z-40 border-b border-slate-700/50">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-white tracking-wider">Alex Doe<span
+                        class="text-sky-400">.</span></a>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#home" class="hover:text-sky-400 transition duration-300">Home</a>
+                    <a href="#about" class="hover:text-sky-400 transition duration-300">About</a>
+                    <a href="#process" class="hover:text-sky-400 transition duration-300">Process</a>
+                    <a href="#education" class="hover:text-sky-400 transition duration-300">Education</a>
+                    <a href="#skills" class="hover:text-sky-400 transition duration-300">Skills</a>
+                    <a href="#projects" class="hover:text-sky-400 transition duration-300">Projects</a>
+                    <a href="#contact"
+                        class="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-4 py-2 rounded-lg transition duration-300 shadow-lg shadow-sky-500/20">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-white"><i data-feather="menu"></i></button>
+            </nav>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-slate-800">
+                <a href="#home" class="block py-3 px-6 hover:bg-slate-700">Home</a>
+                <a href="#about" class="block py-3 px-6 hover:bg-slate-700">About</a>
+                <a href="#process" class="block py-3 px-6 hover:bg-slate-700">Process</a>
+                <a href="#education" class="block py-3 px-6 hover:bg-slate-700">Education</a>
+                <a href="#skills" class="block py-3 px-6 hover:bg-slate-700">Skills</a>
+                <a href="#projects" class="block py-3 px-6 hover:bg-slate-700">Projects</a>
+                <a href="#contact" class="block py-3 px-6 hover:bg-slate-700">Contact Me</a>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-6">
+
+            <!-- Hero Section -->
+            <section id="home"
+                class="flex flex-col-reverse md:flex-row items-center justify-between min-h-screen py-12 section-bg">
+                <div class="md:w-3/5 text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight">
+                        <span class="block">Hi, I'm</span>
+                        <span class="text-sky-400">Alex Doe</span>
+                    </h1>
+                    <p class="text-xl md:text-3xl text-slate-400 mt-4 font-light">A Passionate <span id="typed-text"
+                            class="font-medium text-slate-300"></span></p>
+                    <p class="mt-6 max-w-xl mx-auto md:mx-0">I specialize in creating beautiful and functional websites and applications. Currently, I'm focused on front-end development, user experience, and building impactful technology.</p>
+                    <div class="mt-8 flex flex-col items-center md:items-start gap-4">
+                        <a href="#" id="download-cv-btn"
+                            class="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-6 py-3 rounded-lg transition duration-300 shadow-lg shadow-sky-500/30 flex items-center gap-2 w-full sm:w-auto justify-center">
+                            <i data-feather="download" class="w-5 h-5"></i>
+                            Download CV
+                        </a>
+                        <div class="flex gap-8 mt-4">
+                            <div class="tooltip">
+                                <a href="#" target="_blank"
+                                    class="flex items-center gap-2 text-slate-400 hover:text-sky-400 transition duration-300">
+                                    <i data-feather="github" class="w-7 h-7"></i>
+                                    <span class="text-lg font-medium">GitHub</span>
+                                </a>
+                                <span class="tooltiptext">This link will go to your GitHub profile!</span>
+                            </div>
+                             <div class="tooltip">
+                                <a href="#" target="_blank"
+                                    class="flex items-center gap-2 text-slate-400 hover:text-sky-400 transition duration-300">
+                                    <i data-feather="linkedin" class="w-7 h-7"></i>
+                                    <span class="text-lg font-medium">LinkedIn</span>
+                                </a>
+                                <span class="tooltiptext">This link will go to your LinkedIn profile!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/5 flex justify-center mb-10 md:mb-0">
+                    <div
+                        class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-br from-sky-500 to-slate-800 p-1.5 shadow-2xl shadow-sky-500/40">
+                        <div class="bg-slate-900 rounded-full w-full h-full overflow-hidden">
+                            <img src="https://placehold.co/400x400/0f172a/FFFFFF?text=Alex" alt="Alex Doe Profile Picture" class="object-cover object-top w-full h-full">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Me Section -->
+            <section id="about" class="py-20 section-fade-in">
+                <h2 class="text-3xl font-bold text-center text-white mb-2">About Me</h2>
+                <div class="w-24 h-1 bg-sky-400 mx-auto mb-12"></div>
+                <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
+                    <div class="md:w-1/3 text-center flex flex-col items-center">
+                        <div class="w-48 h-48 rounded-full bg-gradient-to-br from-sky-500 to-slate-800 p-1 shadow-lg">
+                            <div class="bg-slate-900 rounded-full w-full h-full overflow-hidden">
+                                <img src="https://placehold.co/400x400/0f172a/FFFFFF?text=Alex" alt="Alex Doe"
+                                    class="object-cover object-top w-full h-full transform hover:scale-110 transition-transform duration-300">
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mt-6">Alex Doe</h3>
+                        <p class="text-sky-400 mt-1">Web Developer & Designer</p>
+                        <div class="flex justify-center gap-6 mt-4">
+                            <div class="tooltip">
+                                <a href="#" target="_blank"
+                                    class="text-slate-400 hover:text-sky-400 transition duration-300">
+                                    <i data-feather="github" class="w-7 h-7"></i>
+                                </a>
+                                <span class="tooltiptext">Add your GitHub link here!</span>
+                            </div>
+                             <div class="tooltip">
+                                <a href="#" target="_blank"
+                                    class="text-slate-400 hover:text-sky-400 transition duration-300">
+                                    <i data-feather="linkedin" class="w-7 h-7"></i>
+                                </a>
+                                <span class="tooltiptext">Add your LinkedIn link here!</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 text-lg leading-relaxed">
+                        <p class="mb-4">Hello! I'm Alex, a creative developer with a passion for building beautiful, intuitive, and high-performing web experiences. My journey into tech started with a love for design and a curiosity for how things work, which naturally led me to web development.</p>
+                        <p class="mb-4">I enjoy the entire development process, from collaborating on the initial concept and wireframes to writing clean code and deploying the final product. I thrive on turning complex problems into simple, elegant solutions.</p>
+                        <p>When I'm not coding, I'm exploring new design trends, contributing to open-source projects, or hiking in the great outdoors.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Process Section -->
+            <section id="process" class="py-20 section-fade-in section-bg">
+                <h2 class="text-3xl font-bold text-center text-white mb-2">My Development Process</h2>
+                <div class="w-24 h-1 bg-sky-400 mx-auto mb-12"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-800/50 p-5 rounded-full border border-slate-700 mb-4"><i
+                                data-feather="compass" class="w-10 h-10 text-sky-400"></i></div>
+                        <h3 class="text-xl font-bold text-white mb-2">Discover & Plan</h3>
+                        <p class="text-slate-400">Understand the goals and requirements to create a solid project plan and architecture.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-800/50 p-5 rounded-full border border-slate-700 mb-4"><i
+                                data-feather="layout" class="w-10 h-10 text-sky-400"></i></div>
+                        <h3 class="text-xl font-bold text-white mb-2">Design & Prototype</h3>
+                        <p class="text-slate-400">Create wireframes and mockups to visualize the user experience and interface.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-800/50 p-5 rounded-full border border-slate-700 mb-4"><i data-feather="code"
+                                class="w-10 h-10 text-sky-400"></i></div>
+                        <h3 class="text-xl font-bold text-white mb-2">Develop & Build</h3>
+                        <p class="text-slate-400">Write clean, efficient, and maintainable code to bring the design to life.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-800/50 p-5 rounded-full border border-slate-700 mb-4"><i
+                                data-feather="send" class="w-10 h-10 text-sky-400"></i></div>
+                        <h3 class="text-xl font-bold text-white mb-2">Deploy & Iterate</h3>
+                        <p class="text-slate-400">Launch the project and gather feedback for continuous improvement.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Redesigned Education Section -->
+            <section id="education" class="py-20 section-fade-in">
+                <h2 class="text-3xl font-bold text-center text-white mb-2">My Academic Journey</h2>
+                <div class="w-24 h-1 bg-sky-400 mx-auto mb-12"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                    <!-- B.Tech Card -->
+                    <div class="education-card shadow-lg">
+                        <div class="bg-slate-700/50 p-4 rounded-full mb-4">
+                            <i data-feather="award" class="w-10 h-10 text-sky-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Bachelor of Science<br>(B.Sc)</h3>
+                        <span class="text-sm font-medium text-slate-300 bg-slate-700 px-3 py-1 rounded-full my-3">2020 -
+                            2024</span>
+                        <div class="pt-2 flex-grow">
+                            <p class="text-lg font-semibold text-slate-200">University of Technology</p>
+                            <p class="text-slate-400">Computer Science</p>
+                        </div>
+                        <div class="w-full pt-4 mt-auto">
+                            <div class="flex justify-between items-center bg-slate-900/50 px-4 py-2 rounded-lg">
+                                <span class="text-md font-bold text-slate-200">GPA: 3.9<span
+                                        class="text-sm text-slate-400">/4.0</span></span>
+                                <span
+                                    class="text-xs font-semibold text-green-300 bg-green-900/50 px-3 py-1 rounded-full">Honors</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-400 pt-4">
+                            <i data-feather="map-pin" class="w-4 h-4"></i>
+                            <span>Techville, USA</span>
+                        </div>
+                    </div>
+
+                    <!-- Intermediate Card -->
+                    <div class="education-card shadow-lg">
+                        <div class="bg-slate-700/50 p-4 rounded-full mb-4">
+                            <i data-feather="book-open" class="w-10 h-10 text-sky-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Advanced Studies<br>Program</h3>
+                        <span class="text-sm font-medium text-slate-300 bg-slate-700 px-3 py-1 rounded-full my-3">2018 -
+                            2020</span>
+                        <div class="pt-2 flex-grow">
+                            <p class="text-lg font-semibold text-slate-200">STEM Academy</p>
+                            <p class="text-slate-400">Science & Mathematics</p>
+                        </div>
+                        <div class="w-full pt-4 mt-auto">
+                            <div class="flex justify-between items-center bg-slate-900/50 px-4 py-2 rounded-lg">
+                                <span class="text-md font-bold text-slate-200">Top 5% of Class</span>
+                                <span
+                                    class="text-xs font-semibold text-sky-300 bg-sky-900/50 px-3 py-1 rounded-full">Excellent</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-400 pt-4">
+                            <i data-feather="map-pin" class="w-4 h-4"></i>
+                            <span>Central City, USA</span>
+                        </div>
+                    </div>
+
+                    <!-- SSC Card -->
+                    <div class="education-card shadow-lg">
+                        <div class="bg-slate-700/50 p-4 rounded-full mb-4">
+                            <i data-feather="home" class="w-10 h-10 text-sky-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">High School<br>Diploma</h3>
+                        <span
+                            class="text-sm font-medium text-slate-300 bg-slate-700 px-3 py-1 rounded-full my-3">Completed
+                            2018</span>
+                        <div class="pt-2 flex-grow">
+                            <p class="text-lg font-semibold text-slate-200">Central High School</p>
+                            <p class="text-slate-400">General Curriculum</p>
+                        </div>
+                        <div class="w-full pt-4 mt-auto">
+                            <div class="flex justify-between items-center bg-slate-900/50 px-4 py-2 rounded-lg">
+                                <span class="text-md font-bold text-slate-200">Percentage: 98%</span>
+                                <span
+                                    class="text-xs font-semibold text-teal-300 bg-teal-900/50 px-3 py-1 rounded-full">Outstanding</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-400 pt-4">
+                            <i data-feather="map-pin" class="w-4 h-4"></i>
+                            <span>Hometown, USA</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Skills Section -->
+            <section id="skills" class="py-20 section-fade-in section-bg">
+                <h2 class="text-3xl font-bold text-center text-white mb-2">My Tech Stack</h2>
+                <div class="w-24 h-1 bg-sky-400 mx-auto mb-12"></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-center">
+                    <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/w3_html5/w3_html5-icon.svg" alt="HTML5"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">HTML5</h3>
+                    </div>
+                     <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/w3_css3/w3_css3-icon.svg" alt="CSS3"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">CSS3</h3>
+                    </div>
+                     <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/javascript/javascript-icon.svg" alt="JavaScript"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">JavaScript</h3>
+                    </div>
+                     <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/reactjs/reactjs-icon.svg" alt="React"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">React</h3>
+                    </div>
+                    <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="Tailwind CSS"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">Tailwind CSS</h3>
+                    </div>
+                    <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/nodejs/nodejs-icon.svg" alt="Node.js"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">Node.js</h3>
+                    </div>
+                    <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/python/python-icon.svg" alt="Python"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">Python</h3>
+                    </div>
+                    <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="Figma"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">Figma</h3>
+                    </div>
+                    <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">Git</h3>
+                    </div>
+                     <div
+                        class="bg-slate-800/50 p-6 rounded-lg hover:bg-slate-700/50 hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-sky-500">
+                        <img src="https://www.vectorlogo.zone/logos/postgresql/postgresql-icon.svg" alt="PostgreSQL"
+                            class="h-16 mx-auto mb-4">
+                        <h3 class="font-semibold text-white">PostgreSQL</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="py-20 section-fade-in">
+                <h2 class="text-3xl font-bold text-center text-white mb-2">Featured Projects</h2>
+                <div class="w-24 h-1 bg-sky-400 mx-auto mb-12"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div
+                        class="bg-slate-800/50 rounded-lg overflow-hidden group flex flex-col border border-slate-700 hover:border-sky-500/50 transition-colors duration-300 shadow-lg">
+                        <img src="https://placehold.co/600x400/0f172a/38bdf8?text=E-commerce+Store"
+                            alt="E-commerce Storefront Project"
+                            class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-white mb-2">E-commerce Storefront</h3>
+                            <p class="text-slate-400 mb-4 flex-grow">A modern, responsive e-commerce site built with React, featuring a dynamic shopping cart and Stripe integration for payments.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-sky-900/50 text-sky-300 text-xs font-semibold px-2.5 py-1 rounded-full">React</span>
+                                <span class="bg-sky-900/50 text-sky-300 text-xs font-semibold px-2.5 py-1 rounded-full">Stripe API</span>
+                                <span class="bg-sky-900/50 text-sky-300 text-xs font-semibold px-2.5 py-1 rounded-full">Tailwind CSS</span>
+                            </div>
+                            <div class="flex justify-center mt-auto pt-4 tooltip">
+                                <a href="#" target="_blank"
+                                    class="bg-sky-500 text-white py-2 px-4 rounded-md hover:bg-sky-600 transition duration-300 w-full text-center">Source
+                                    Code</a>
+                                <span class="tooltiptext">Links to your project's GitHub repo!</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-slate-800/50 rounded-lg overflow-hidden group flex flex-col border border-slate-700 hover:border-sky-500/50 transition-colors duration-300 shadow-lg">
+                        <img src="https://placehold.co/600x400/0f172a/38bdf8?text=Data+Dashboard" alt="Interactive Data Dashboard Project"
+                            class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-white mb-2">Interactive Data Dashboard</h3>
+                            <p class="text-slate-400 mb-4 flex-grow">A data visualization dashboard built with D3.js and React to display complex datasets in an interactive and understandable way.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                               <span class="bg-sky-900/50 text-sky-300 text-xs font-semibold px-2.5 py-1 rounded-full">React</span>
+                               <span class="bg-sky-900/50 text-sky-300 text-xs font-semibold px-2.5 py-1 rounded-full">D3.js</span>
+                               <span class="bg-sky-900/50 text-sky-300 text-xs font-semibold px-2.5 py-1 rounded-full">Node.js</span>
+                            </div>
+                            <div class="flex justify-center mt-auto pt-4 tooltip">
+                                <a href="#" target="_blank"
+                                    class="bg-sky-600 text-white py-2 px-4 rounded-md hover:bg-slate-700 transition duration-300 w-full text-center">View
+                                    App</a>
+                                <span class="tooltiptext">Links to your live deployed app!</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-slate-800/50 rounded-lg overflow-hidden group flex flex-col border border-slate-700 hover:border-sky-500/50 transition-colors duration-300 shadow-lg">
+                        <img src="https://placehold.co/600x400/0f172a/38bdf8?text=Personal+Blog" alt="Personal Blog Platform Project"
+                            class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-white mb-2">Personal Blog Platform</h3>
+                            <p class="text-slate-400 mb-4 flex-grow">A full-stack blog application with a custom CMS, built using Node.js, Express, and a PostgreSQL database for content management.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-sky-900/50 text-sky-300 text-xs font-semibold px-2.5 py-1 rounded-full">Node.js</span>
+                                <span class="bg-sky-900/50 text-sky-300 text-xs font-semibold px-2.5 py-1 rounded-full">Express</span>
+                                <span class="bg-sky-900/50 text-sky-300 text-xs font-semibold px-2.5 py-1 rounded-full">PostgreSQL</span>
+                            </div>
+                            <div class="flex justify-center mt-auto pt-4 tooltip">
+                                <a href="#" target="_blank"
+                                    class="bg-sky-500 text-white py-2 px-4 rounded-md hover:bg-sky-600 transition duration-300 w-full text-center">Source
+                                    Code</a>
+                                <span class="tooltiptext">Links to your project's GitHub repo!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-20 section-fade-in">
+                <h2 class="text-3xl font-bold text-center text-white mb-2">Let's Connect</h2>
+                <div class="w-24 h-1 bg-sky-400 mx-auto"></div>
+                <p class="max-w-3xl mx-auto text-center text-slate-400 mt-6 mb-12">
+                    I'm always eager to discuss new projects, creative ideas, or opportunities. Whether you have a
+                    question or just want to say hi, feel free to reach out!
+                </p>
+                <div class="grid md:grid-cols-2 gap-16 items-start">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-6">Get In Touch</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-slate-800/50 p-3 rounded-full border border-slate-700"><i
+                                        data-feather="mail" class="w-6 h-6 text-sky-400"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Email</h4>
+                                    <div class="tooltip">
+                                        <a href="#" class="text-slate-400 hover:text-sky-400">hello@alexdoe.com</a>
+                                        <span class="tooltiptext">This will be your email address!</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="bg-slate-800/50 p-3 rounded-full border border-slate-700"><i
+                                        data-feather="phone" class="w-6 h-6 text-sky-400"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Phone</h4>
+                                    <div class="tooltip">
+                                        <p class="text-slate-400">+1 (555) 123-4567</p>
+                                        <span class="tooltiptext">This will be your phone number!</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="bg-slate-800/50 p-3 rounded-full border border-slate-700"><i
+                                        data-feather="map-pin" class="w-6 h-6 text-sky-400"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Location</h4>
+                                     <div class="tooltip">
+                                        <p class="text-slate-400">San Francisco, CA</p>
+                                        <span class="tooltiptext">This will be your location!</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/50 p-8 rounded-lg border border-slate-700">
+                        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                            <div class="mb-4"><label for="name" class="block mb-2 text-sm font-medium">Your
+                                    Name</label><input type="text" id="name" name="name"
+                                    class="bg-slate-700 border border-slate-600 text-white text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5"
+                                    placeholder="Jane Doe" required></div>
+                            <div class="mb-4"><label for="email" class="block mb-2 text-sm font-medium">Your
+                                    Email</label><input type="email" id="email" name="email"
+                                    class="bg-slate-700 border border-slate-600 text-white text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5"
+                                    placeholder="name@email.com" required></div>
+                            <div class="mb-4"><label for="message" class="block mb-2 text-sm font-medium">Your
+                                    Message</label><textarea id="message" name="message" rows="4"
+                                    class="bg-slate-700 border border-slate-600 text-white text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5"
+                                    placeholder="Your message..."></textarea></div>
+                            <div class="tooltip">
+                                <button type="submit"
+                                    class="w-full bg-sky-500 hover:bg-sky-600 text-white font-semibold px-5 py-2.5 rounded-lg transition duration-300">Send
+                                    Message</button>
+                                <span class="tooltiptext">This form will send messages to your email!</span>
+                            </div>
+                        </form>
+                        <div id="form-message" class="mt-4 text-center"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900 border-t border-slate-700/50">
+            <div class="container mx-auto px-6 py-8 text-center text-slate-400">
+                <p class="font-bold text-lg text-white mb-4">Alex Doe</p>
+                <div class="flex justify-center gap-6 mb-6">
+                    <a href="#home" class="hover:text-sky-400 transition">Home</a>
+                    <a href="#about" class="hover:text-sky-400 transition">About</a>
+                    <a href="#education" class="hover:text-sky-400 transition">Education</a>
+                    <a href="#skills" class="hover:text-sky-400 transition">Skills</a>
+                    <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
+                    <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
+                </div>
+                <p>&copy; 2025 Alex Doe. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <button id="back-to-top"
+        class="hidden fixed bottom-5 right-5 bg-sky-500/80 hover:bg-sky-500 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300"><i
+            data-feather="arrow-up"></i></button>
+
+    <!-- Privacy Modal -->
+    <div id="privacy-modal"
+        class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-800 rounded-lg shadow-xl p-8 max-w-sm text-center border border-slate-700">
+            <i data-feather="lock" class="w-16 h-16 text-sky-400 mx-auto mb-4"></i>
+            <h3 class="text-xl font-bold text-white mb-2">It's a Demo!</h3>
+            <p class="text-slate-400 mb-6">In your final portfolio, this button will download your actual CV. This feature is disabled for the template preview.
+            </p>
+            <button id="close-modal-btn"
+                class="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-6 py-2 rounded-lg transition duration-300">
+                Got It!
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+        // Must call feather.replace() after the DOM is loaded, especially after adding new elements
+        document.addEventListener('DOMContentLoaded', (event) => {
+            feather.replace();
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        mobileMenu.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => mobileMenu.classList.add('hidden')); });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { target.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+        const sections = document.querySelectorAll('.section-fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(section => { observer.observe(section); });
+        new Typed('#typed-text', {
+            strings: ['Web Developer', 'UI/UX Designer', 'Creative Technologist'],
+            typeSpeed: 50, backSpeed: 30, backDelay: 2000, loop: true
+        });
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) { backToTopButton.classList.remove('hidden'); }
+            else { backToTopButton.classList.add('hidden'); }
+        });
+
+        // Privacy Modal Logic
+        const downloadCvBtn = document.getElementById('download-cv-btn');
+        const privacyModal = document.getElementById('privacy-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        downloadCvBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Prevent the link from navigating
+            privacyModal.classList.remove('hidden');
+            feather.replace(); // Re-render icons in the modal
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            privacyModal.classList.add('hidden');
+        });
+
+        // Also close modal if clicking on the background overlay
+        privacyModal.addEventListener('click', (e) => {
+            if (e.target === privacyModal) {
+                privacyModal.classList.add('hidden');
+            }
+        });
+
+        // Formspree Logic
+        const form = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            // In a real form, this would send data. For the demo, we just show a success message.
+            formMessage.textContent = "Success! In a live site, this message would be sent to your email.";
+            formMessage.className = 'text-green-400';
+            form.reset();
+
+            // The code below is for a real Formspree integration. It's commented out for the demo.
+            /*
+            const data = new FormData(event.target);
+            fetch(event.target.action, {
+                method: form.method,
+                body: data,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    formMessage.textContent = "Thanks for your message! I'll get back to you soon.";
+                    formMessage.className = 'text-green-400';
+                    form.reset()
+                } else {
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            formMessage.textContent = data["errors"].map(error => error["message"]).join(", ")
+                        } else {
+                            formMessage.textContent = "Oops! There was a problem submitting your form.";
+                            formMessage.className = 'text-red-400';
+                        }
+                    })
+                }
+            }).catch(error => {
+                formMessage.textContent = "Oops! There was a problem submitting your form.";
+                formMessage.className = 'text-red-400';
+            });
+            */
+        }
+        form.addEventListener("submit", handleSubmit)
+
+    </script>
+</body>
+
+</html>
+
